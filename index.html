@@ -1,511 +1,1508 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Portfólio de S Ricardo: design e diagramação. Identidade visual, logotipos e peças gráficas que aliam estética e estratégia."
-    />
-    <title>S Ricardo | Design e diagramação</title>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfólio de S Ricardo: design e diagramação. Identidade visual, logotipos e peças gráficas que aliam estética e estratégia." />
+  <title>S Ricardo | Design e diagramação</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;500;600;700;800&display=swap" />
+  <style>
+    /* ====== RESET & VARIÁVEIS ====== */
+    :root {
+      color-scheme: dark;
+      --bg: #10212b;
+      --blue: #0a263a;
+      --light: #f5f6fa;
+      --accent: #c83300;
+      --line: #7192a6;
+      --header-height: 80px;
+      --gutter: clamp(20px, 7.6vw, 132px);
+      --font: "Albert Sans", system-ui, sans-serif;
+      --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: var(--header-height);
+      color: var(--light);
+      background: var(--paper), radial-gradient(ellipse at 70% 16%, #22465e, var(--bg) 66%);
+      background-attachment: fixed, fixed;
+      font-family: var(--font);
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    [id] { scroll-margin-top: calc(var(--header-height) + 20px); }
+    :focus-visible { outline: 2px solid #ffb598; outline-offset: 5px; }
 
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family/Albert+Sans:wght@200;300;400;500;600;700;800&display=swap"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
+    .wrap {
+      width: min(100% - var(--gutter) - var(--gutter), 1464px);
+      margin-inline: auto;
+    }
 
-  <body>
-    <!-- <header class="topbar">
+    /* ====== TOPBAR (glass) ====== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      border-bottom: 1px solid rgba(109, 142, 173, 0.2);
+      background: rgba(1, 29, 50, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.75);
+      transition: all 0.3s ease;
+    }
+    .topbar-inner {
+      display: flex;
+      height: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 0 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .topbar-inner { padding: 0 2rem; }
+    }
+    .brand {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      white-space: nowrap;
+      padding: 0.25rem 0;
+      transition: transform 0.2s ease;
+    }
+    .brand:hover { transform: scale(1.02); }
+    .brand img { height: 1.5rem; width: auto; object-fit: contain; }
+    @media (min-width: 640px) { .brand img { height: 1.75rem; } }
+
+    .nav { display: none; align-items: center; gap: 1.75rem; margin-left: auto; }
+    @media (min-width: 768px) { .nav { display: flex; } }
+    .nav a {
+      position: relative;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0.25rem 0;
+      font-size: 0.875rem;
+      font-weight: 300;
+      letter-spacing: 0.025em;
+      color: rgba(245, 246, 250, 0.85);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav a:hover { color: #f5f6fa; }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1.5px;
+      width: 100%;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: #fb8c00;
+      transition: transform 0.2s ease;
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: inline-flex;
+      height: 2.75rem;
+      width: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(109, 142, 173, 0.25);
+      background: rgba(0, 57, 87, 0.4);
+      color: #f5f6fa;
+      transition: border-color 0.2s ease;
+    }
+    .menu-toggle:hover { border-color: rgba(251, 140, 0, 0.6); }
+    .menu-toggle svg { width: 1.25rem; height: 1.25rem; }
+    @media (min-width: 768px) { .menu-toggle { display: none; } }
+
+    @media (max-width: 767px) {
+      .nav.is-open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        margin: 0;
+        padding: 0.5rem 1.25rem 1rem;
+        background: rgba(1, 29, 50, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(109, 142, 173, 0.2);
+      }
+      .nav.is-open a {
+        width: 100%;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(109, 142, 173, 0.12);
+      }
+      .nav.is-open a:last-child { border-bottom: none; }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(36px, 10vw, 175px);
+      min-height: clamp(620px, 55vw, 935px);
+      padding: clamp(48px, 6vw, 104px) 0;
+    }
+    .hero-art img { width: min(100%, 562px); margin-inline: auto; height: auto; }
+    .hero-copy { max-width: 440px; }
+    .hero h1 {
+      font-size: clamp(3rem, 5.2vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+    .subtitle { margin-top: 10px; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 200; }
+    .intro {
+      max-width: 39ch;
+      margin-top: 20px;
+      padding-top: clamp(22px, 3vw, 48px);
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+      font-weight: 200;
+    }
+    .statement {
+      margin-top: 65px;
+      font-family: var(--font);
+      font-weight: 400;
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      line-height: 1.1;
+    }
+    .statement strong {
+      display: block;
+      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+      font-weight: 600;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(30px, 8vw, 145px); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 12px 20px;
+      color: #fff;
+      border: 1px solid var(--line);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button-primary { background: var(--accent); border-color: var(--accent); }
+    .button:hover { background: #284d64; }
+    .button-primary:hover { background: #a72a00; }
+
+    /* ====== PARCEIROS ====== */
+    .ppaecerios { font-weight: 200; }
+    .partners {
+      padding-block: clamp(48px, 5vw, 72px);
+      background: var(--blue);
+    }
+    .partners-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+      gap: clamp(20px, 3vw, 48px);
+    }
+    .partners-copy h2 {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+    }
+    .partners-copy p { margin-top: 24px; font-weight: 200; }
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.4vw, 24px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .partner-grid li {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px;
+      background: var(--bg);
+      color: #8fb0c4;
+      font-weight: 600;
+      font-size: clamp(1rem, 2vw, 1.75rem);
+      line-height: 1;
+      border: 1px solid transparent;
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform 0.28s ease, background-color 0.28s ease,
+        border-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease;
+      will-change: transform;
+    }
+    .partner-grid li img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      box-sizing: border-box;
+      object-fit: contain;
+      z-index: 0;
+      transition: transform 0.4s ease, filter 0.3s ease;
+      filter: drop-shadow(0 1px 1px rgb(144 175 231));
+    }
+    .partner-grid li .partner-fallback { position: relative; z-index: 10; }
+    .partner-grid li.img-error img { display: none; }
+    .partner-grid li.img-error .partner-fallback { display: block; }
+    .partner-grid li:not(.img-error) .partner-fallback { display: none; }
+    .partner-grid li:hover {
+      transform: scale(1.06);
+      border-color: rgb(120 180 230 / 55%);
+      box-shadow: 0 10px 26px rgb(0 0 0 / 32%), 0 0 0 1px rgb(120 180 230 / 22%) inset;
+      color: #cfe6f7;
+      z-index: 2;
+    }
+    .partner-grid li:hover img {
+      transform: scale(1.06);
+      filter: brightness(1.08) drop-shadow(0 1px 1px rgb(144 175 231));
+    }
+
+    /* ====== SEÇÕES ====== */
+    .section { padding-block: clamp(56px, 7vw, 112px); }
+    .section + .section { border-top: 0px solid rgb(255 255 255 / 15%); }
+    .section h2 {
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 5rem);
+      line-height: 1.05;
+    }
+    .section h3 { margin-block: 24px 8px; font-size: 1.3rem; font-weight: 600; }
+    .empty { max-width: 58ch; margin-top: 12px; color: #d2dde6; font-weight: 200; }
+
+    /* ====== PORTFÓLIO (mosaico) ====== */
+    .portfolio-mosaic {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 2fr));
+      grid-auto-rows: clamp(90px, 9vw, 130px);
+      margin-top: clamp(28px, 4vw, 56px);
+    }
+    .mosaic-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(14px, 1.8vw, 26px);
+      background: #315681;
+      border: 0px solid rgb(255 255 255 / 8%);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: var(--font);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .mosaic-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(33, 20, 141, 0.5);
+      box-shadow: 0 18px 44px rgb(0 0 0 / 45%);
+      z-index: 2;
+    }
+    .mosaic-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+    .mosaic-item.has-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(6 15 21 / 82%) 0%, rgb(6 15 21 / 25%) 50%, rgb(6 15 21 / 5%) 100%);
+      z-index: 1;
+    }
+    .mosaic-item:hover img { transform: scale(1.05); filter: brightness(0.85); }
+    .mosaic-item.no-image { background: #394e8a; }
+    .mosaic-content { position: relative; z-index: 2; max-width: 34ch; }
+    .mosaic-title {
+      font-size: clamp(1.2rem, 2.2vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #f4f8fc;
+    }
+    .mosaic-text { margin-top: 8px; font-size: 0.82rem; line-height: 1.2; color: #d3e0ea; }
+    .mosaic-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 1px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e26331;
+    }
+    .mosaic-cta:hover { color: #f0d806; }
+
+    .mosaic-item.m-a { grid-column: span 4; grid-row: span 2; }
+    .mosaic-item.m-b { grid-column: span 3; grid-row: span 2; }
+    .mosaic-item.m-c { grid-column: span 5; grid-row: span 2; }
+    .mosaic-item.m-d { grid-column: span 7; grid-row: span 3; }
+    .mosaic-item.m-e { grid-column: span 5; grid-row: span 3; }
+    .mosaic-item.m-f { grid-column: span 5; grid-row: span 3; }
+    .mosaic-item.m-g { grid-column: span 7; grid-row: span 3; }
+    .mosaic-item.m-h { grid-column: span 6; grid-row: span 2; }
+    .mosaic-item.m-1 { grid-column: span 6; grid-row: span 2; }
+    .mosaic-item.m-2 { grid-column: span 5; grid-row: span 2; }
+    .mosaic-item.m-3 { grid-column: span 7; grid-row: span 2; }
+    .mosaic-item.m-4 { grid-column: span 12; grid-row: span 2; }
+
+    /* ====== MÉTODO ====== */
+    #metodo { background: var(--blue); width: 100%; }
+    .method-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(36px, 6vw, 72px);
+      margin-top: clamp(36px, 5vw, 72px);
+    }
+    .method-intro { position: sticky; top: calc(var(--header-height) + 40px); align-self: start; }
+    .method-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6f87a1;
+      margin-bottom: 26px;
+    }
+    .method-intro h1 {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f4f8fc;
+      margin-bottom: 26px;
+    }
+    .method-subtitle { font-size: 15.5px; color: #9db3c9; max-width: 34ch; margin-bottom: 30px; }
+    .method-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      font-size: 13px;
+      color: #9db3c9;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+    .method-flow .step-chip { color: var(--accent); font-weight: 600; }
+    .method-flow .sep { color: #6f87a1; }
+    .method-note { margin-top: 26px; font-size: 12.5px; color: #6f87a1; max-width: 36ch; }
+    .method-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+    .method-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 22px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      transition: background-color 0.28s ease;
+    }
+    .method-step:last-child { border-bottom: 1px solid var(--line); }
+    .method-num { font-size: 15px; font-weight: 600; color: var(--accent); padding-top: 3px; font-variant-numeric: tabular-nums; }
+    .method-step h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #f4f8fc;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      border: 0;
+      padding: 0;
+    }
+    .method-tag { font-size: 14px; font-style: italic; color: #9db3c9; margin-bottom: 12px; }
+    .method-desc { font-size: 14.5px; color: #9db3c9; max-width: 56ch; }
+
+    /* ====== CONTATO ====== */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(36px, 6vw, 64px);
+      margin-top: clamp(36px, 5vw, 72px);
+      padding: clamp(28px, 4vw, 56px);
+      background: transparent;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .contact-intro { display: flex; flex-direction: column; }
+    .contact-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .contact-intro h3 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f4f8fc;
+      margin: 0 0 22px;
+    }
+    .contact-lead { font-size: 15px; color: #93a9c0; max-width: 38ch; margin: 0; }
+    .contact-info {
+      margin-top: auto;
+      padding-top: 26px;
+      border-top: 1px solid rgb(150 180 215 / 9%);
+      font-size: 13.5px;
+    }
+    .contact-info .city { color: #647e99; margin-bottom: 6px; }
+    .contact-info .mail { color: var(--light); font-weight: 600; text-decoration: none; font-size: 15px; }
+    .contact-info .mail:hover { color: #ffb598; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 22px; }
+    .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .contact-field label { display: block; font-size: 13px; color: #93a9c0; margin-bottom: 9px; }
+    .contact-field input,
+    .contact-field textarea {
+      width: 100%;
+      background: #0b1a2c;
+      border: 1px solid rgb(150 180 215 / 14%);
+      border-radius: 0;
+      color: var(--light);
+      font-family: var(--font);
+      font-size: 14.5px;
+      padding: 13px 15px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .contact-field input::placeholder,
+    .contact-field textarea::placeholder { color: #647e99; }
+    .contact-field input:focus,
+    .contact-field textarea:focus {
+      border-color: rgb(255 181 152 / 55%);
+      box-shadow: 0 0 0 3px rgb(255 181 152 / 12%);
+    }
+    .contact-field textarea { min-height: 118px; resize: vertical; }
+    .contact-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-pill {
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--light);
+      background: transparent;
+      border: 1px solid rgb(150 180 215 / 14%);
+      border-radius: 0;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .contact-pill:hover { border-color: rgb(255 181 152 / 50%); }
+    .contact-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .contact-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 0;
+      padding: 14px 26px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .contact-submit:hover { filter: brightness(1.06); transform: translateY(-1px); color: #f0d806; }
+    .contact-submit:active { transform: translateY(0); }
+    .contact-submit svg { width: 16px; height: 16px; }
+    .contact-note { font-size: 13.5px; color: #9fd8a8; display: none; margin: 0; }
+    .contact-note.show { display: block; }
+
+    /* ====== MODAL PORTFÓLIO ====== */
+    .portfolio-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 48px);
+      background: rgb(6 15 21 / 82%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .portfolio-modal.open { opacity: 1; visibility: visible; }
+    .portfolio-modal-panel {
+      position: relative;
+      width: min(100%, 1080px);
+      max-height: min(90vh, 820px);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      background: var(--blue);
+      border: 1px solid rgb(255 255 255 / 14%);
+      box-shadow: 0 30px 80px rgb(0 0 0 / 55%);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.28s ease;
+    }
+    .portfolio-modal.open .portfolio-modal-panel { transform: translateY(0) scale(1); }
+    .portfolio-modal-scroll {
+      overflow-y: auto;
+      max-height: min(90vh, 820px);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      background: var(--paper), linear-gradient(135deg, #14303f, #0a263a);
+      scrollbar-width: thin;
+      scrollbar-color: #3d5e73 transparent;
+    }
+    .portfolio-modal-scroll::-webkit-scrollbar { width: 8px; }
+    .portfolio-modal-scroll::-webkit-scrollbar-thumb { background: #3d5e73; }
+    .portfolio-modal-scroll img {
+      width: 100%;
+      height: auto;
+      border: 1px solid rgb(255 255 255 / 12%);
+      object-fit: cover;
+      filter: drop-shadow(0 2px 2px black);
+    }
+    .portfolio-modal-body {
+      padding: clamp(22px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: min(90vh, 820px);
+    }
+    .portfolio-modal-body h3 {
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .portfolio-modal-body p { color: #d2dde6; font-size: 0.95rem; line-height: 1.5; }
+    .portfolio-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--light);
+      background: rgb(16 33 43 / 85%);
+      border: 1px solid var(--line);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .portfolio-modal-close:hover { background: #284d64; }
+
+    /* ====== FOOTER ====== */
+    .site-footer {
+      background: var(--bg);
+      border-top: 1px solid rgb(255 255 255 / 10%);
+      padding-block: clamp(48px, 5vw, 72px);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 56px);
+    }
+    .footer-brand img {
+      width: clamp(120px, 12vw, 170px);
+      height: auto;
+      margin-bottom: 18px;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: #93a9c0;
+      max-width: 34ch;
+      line-height: 1.5;
+    }
+    .footer-socials { display: flex; gap: 10px; margin-top: 22px; }
+    .footer-socials a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 0;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .footer-socials a:hover { background: #a72a00; transform: translateY(-2px); }
+    .footer-socials svg { width: 18px; height: 18px; }
+    .footer-col h4 { font-size: 0.95rem; font-weight: 600; color: #f4f8fc; margin-bottom: 16px; }
+    .footer-col h4 + h4 { margin-top: 28px; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: #93a9c0;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .footer-col a:hover { color: #ffb598; }
+    .footer-bottom {
+      margin-top: clamp(36px, 4vw, 56px);
+      padding-top: 22px;
+      border-top: 1px solid rgb(255 255 255 / 10%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #647e99;
+    }
+
+    /* ====== LGPD ====== */
+    .lgpd-banner {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: end center;
+      padding: clamp(16px, 3vw, 32px);
+      background: rgb(6 15 21 / 72%);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .lgpd-banner.open { opacity: 1; visibility: visible; }
+    .lgpd-panel {
+      width: min(100%, 720px);
+      background: var(--blue);
+      border: 1px solid rgb(255 255 255 / 14%);
+      box-shadow: 0 30px 80px rgb(0 0 0 / 55%);
+      padding: clamp(22px, 3vw, 36px);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .lgpd-banner.open .lgpd-panel { transform: translateY(0); }
+    .lgpd-panel h3 {
+      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-weight: 700;
+      color: #f4f8fc;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lgpd-panel p { font-size: 0.9rem; color: #c2d2e0; line-height: 1.55; margin-bottom: 12px; }
+    .lgpd-details { font-size: 0.82rem; color: #93a9c0; }
+    .lgpd-details a { color: #ffb598; text-decoration: underline; }
+    .lgpd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .lgpd-accept, .lgpd-reject {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 26px;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+    .lgpd-accept { background: var(--accent); color: #fff; }
+    .lgpd-accept:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .lgpd-reject { background: transparent; color: #c2d2e0; border: 1px solid var(--line); }
+    .lgpd-reject:hover { border-color: #ffb598; color: #ffb598; }
+
+    /* ====== RESPONSIVO ====== */
+    @media (max-width: 1100px) {
+      .method-layout { grid-template-columns: 1fr; gap: 40px; }
+      .method-intro { position: static; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 1000px) {
+      .hero { column-gap: 32px; }
+      .portfolio-mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .mosaic-item.m-a, .mosaic-item.m-b, .mosaic-item.m-c,
+      .mosaic-item.m-f, .mosaic-item.m-g { grid-column: span 3; }
+      .mosaic-item.m-d, .mosaic-item.m-e, .mosaic-item.m-h { grid-column: span 6; }
+    }
+    @media (max-width: 900px) {
+      .contact-card { grid-template-columns: 1fr; gap: 36px; }
+      .contact-row { grid-template-columns: 1fr; gap: 18px; }
+      .contact-info { margin-top: 28px; }
+      .method-step { grid-template-columns: 44px 1fr; gap: 16px; padding: 24px 0; }
+      .portfolio-modal-panel { grid-template-columns: 1fr; overflow-y: auto; }
+      .portfolio-modal-scroll, .portfolio-modal-body { max-height: none; }
+    }
+    @media (max-width: 760px) {
+      :root { --header-height: 64px; --gutter: 22px; }
+      .topbar { flex-wrap: wrap; gap: 12px; }
+      .js .menu-toggle { display: block; }
+      .js .nav:not(.open) { display: none; }
+      .nav { flex: 0 0 100%; flex-direction: column; gap: 0; border-bottom: 0; }
+      .nav a { padding: 12px 2px; }
+      .hero, .partners-layout { grid-template-columns: 1fr; }
+      .hero { min-height: 0; gap: 30px; }
+      .hero-art img { width: min(100%, 380px); }
+      .hero-copy { max-width: none; }
+      .partner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .portfolio-mosaic { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .mosaic-item.m-a, .mosaic-item.m-b, .mosaic-item.m-c, .mosaic-item.m-d,
+      .mosaic-item.m-e, .mosaic-item.m-f, .mosaic-item.m-g, .mosaic-item.m-h {
+        grid-column: span 1;
+        grid-row: auto;
+        min-height: 220px;
+      }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .partner-grid li, .mosaic-item { transition: none; }
+      .partner-grid li:hover, .mosaic-item:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== HEADER ====== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
       <a class="brand" href="#inicio" aria-label="S Ricardo, início">
         <img src="assets/logo.png" alt="S Ricardo" width="200" height="44" />
       </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-controls="menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">
         Menu
       </button>
-
-      <nav id="menu" class="nav" aria-label="Navegação principal">
-        <a href="#portfolio">Portfólio</a>
-        <a href="#parceiros">Parceiros</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#metodo">Método</a>
-        <a href="#contato">Contato</a>
-      </nav>
-      
-    </header>-->
-    <header class="topbar" id="topbar">
-      <div class="topbar-inner">
-         <a class="brand" href="#inicio" aria-label="S Ricardo, início">
-        <img src="assets/logo.png" alt="S Ricardo" width="200" height="44" />
-      </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-controls="menu"
-        aria-expanded="false"
-      >
-        Menu
-      </button>
-
       <nav id="menu" class="nav" aria-label="Navegação principal">
         <a href="#portfolio">Portfólio</a>
         <a href="#parceiros">Parceiros</a>
         <a href="#metodo">Método</a>
         <a href="#contato">Contato</a>
       </nav>
-          </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====== HERO ====== -->
+    <section id="inicio" class="hero wrap" aria-labelledby="titulo">
+      <div class="hero-art">
+        <img src="assets/hero.png" width="562" height="718" alt="Colagem colorida com a frase Imagine seus sonhos" />
+      </div>
+      <div class="hero-copy">
+        <h1 id="titulo">S Ricardo</h1>
+        <p class="subtitle">Design e diagramação</p>
+        <p class="intro">
+          Marcas e profissionais comunicam-se melhor por meio de identidade visual, logotipos e peças gráficas. Alinhar estética e estratégia: cada escolha de cor, forma e fonte serve ao objetivo do cliente.
+        </p>
+        <p class="statement">
+          A criatividade deixa de ser ideias
+          <strong>e vira resultado.</strong>
+        </p>
+        <div class="actions">
+          <a class="button" href="#contato">Contatar agora</a>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section id="inicio" class="hero wrap" aria-labelledby="titulo">
-        <div class="hero-art">
-          <img
-            src="assets/hero.png"
-            width="562"
-            height="718"
-            alt="Colagem colorida com a frase Imagine seus sonhos"
-          />
-        </div>
-
-        <div class="hero-copy">
-          <h1 id="titulo">S Ricardo</h1>
-          <p class="subtitle">Design e diagramação</p>
-          <p class="intro">
-            Marcas e profissionais comunicam-se melhor por meio de identidade
-            visual, logotipos e peças gráficas. Alinhar estética e estratégia:
-            cada escolha de cor, forma e fonte serve ao objetivo do cliente.
+    <!-- ====== PARCEIROS ====== -->
+    <section id="parceiros" class="partners" aria-labelledby="titulo-parceiros">
+      <div class="wrap partners-layout">
+        <div class="partners-copy">
+          <h2 id="titulo-parceiros">Quem confia no meu trabalho</h2>
+          <p class="ppaecerios">
+            Marcas e profissionais que já colaboraram comigo em projetos de identidade visual, diagramação e comunicação visual.
           </p>
-          <p class="statement">
-            A criatividade deixa de ser ideias
-            <strong>e vira resultado.</strong>
-          </p>
-
-          <div class="actions">
-            <a class="button" href="#contato">Contatar agora</a>
-          </div>
         </div>
-      </section>
+        <ol class="partner-grid" aria-label="Espaços para parceiros">
+          <li>
+            <span class="partner-fallback">01</span>
+            <img src="assets/jardimv.png" alt="Parceiro 01" loading="lazy" />
+          </li>
+          <li>
+            <img src="assets/carua.png" alt="Parceiro 02" loading="lazy" />
+            <span class="partner-fallback">02</span>
+          </li>
+          <li>
+            <img src="assets/albuquerque.png" alt="Parceiro 03" loading="lazy" />
+            <span class="partner-fallback">03</span>
+          </li>
+          <li>
+            <img src="assets/sabiaras.png" alt="Parceiro 04" loading="lazy" />
+            <span class="partner-fallback">04</span>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <section
-        id="parceiros"
-        class="partners"
-        aria-labelledby="titulo-parceiros"
-      >
-        <div class="wrap partners-layout">
-          <div class="partners-copy">
-            <h2 id="titulo-parceiros">Quem confia no meu trabalho</h2>
-            <p class="ppaecerios">
-              Marcas e profissionais que já colaboraram comigo em projetos de
-              identidade visual, diagramação e comunicação visual.
+    <!-- ====== PORTFÓLIO ====== -->
+    <section id="portfolio" class="section wrap" aria-labelledby="titulo-portfolio">
+      <h2 id="titulo-portfolio">Portfólio</h2>
+      <div id="projetos">
+        <h3>Projetos</h3>
+        <p class="empty">
+          Uma seleção de identidades visuais, logotipos, diagramações e peças digitais produzidas para marcas e profissionais. Clique em um projeto para ver as imagens e os detalhes do trabalho.
+        </p>
+      </div>
+      <div class="portfolio-mosaic" id="portfolio-grid"></div>
+    </section>
+
+    <!-- ====== MÉTODO ====== -->
+    <section id="metodo" class="section" aria-labelledby="titulo-metodo">
+      <div class="wrap">
+        <h2 id="titulo-metodo">Método</h2>
+        <div class="method-layout">
+          <div class="method-intro">
+            <p class="method-eyebrow">Método de Trabalho</p>
+            <h1>Do briefing à entrega: o processo visual em cinco etapas</h1>
+            <p class="method-subtitle">
+              Cada trabalho nasce do equilíbrio entre estratégia clara, hierarquia da informação e execução artesanal em todas as telas.
+            </p>
+            <p class="method-flow">
+              <span class="step-chip">Entender</span><span class="sep">·</span>
+              <span class="step-chip">Definir</span><span class="sep">·</span>
+              <span class="step-chip">Explorar</span><span class="sep">·</span>
+              <span class="step-chip">Refinar</span><span class="sep">·</span>
+              <span class="step-chip">Validar</span>
+            </p>
+            <p class="method-note">
+              A última fase alimenta a primeira: o retorno de cada projeto vira briefing do próximo ciclo.
             </p>
           </div>
-
-          <ol class="partner-grid" aria-label="Espaços para parceiros">
-            <li>
-              <span class="partner-fallback">01</span>
-              <img src="assets/jardimv.png" alt="Parceiro 01" loading="lazy" />
+          <ol class="method-steps" aria-label="Cinco etapas do método">
+            <li class="method-step">
+              <span class="method-num">01.</span>
+              <div>
+                <h2>Briefing</h2>
+                <p class="method-tag">A velha e boa conversa.</p>
+                <p class="method-desc">
+                  Qual é o objetivo da peça, quem é o público, em que ela vai circular (impressão ou tela), quais são os prazos e quais referências ou ativos da marca já existem. Essa fase evita retrabalho, porque alinha todo mundo ao mesmo problema antes de qualquer criação.
+                </p>
+              </div>
             </li>
-            <li>
-              <img src="assets/carua.png" alt="Parceiro 02" loading="lazy" />
-              <span class="partner-fallback">02</span>
+            <li class="method-step">
+              <span class="method-num">02.</span>
+              <div>
+                <h2>Requisitos</h2>
+                <p class="method-tag">O que você quer na sua arte.</p>
+                <p class="method-desc">
+                  Legibilidade, hierarquia da informação, contraste e acessibilidade; no caso de impressão, sangria, margens e resolução; no caso de tela, responsividade e formatos de exportação. Com esses critérios em mãos, é possível avaliar cada ideia com objetividade, em vez de apenas por gosto pessoal.
+                </p>
+              </div>
             </li>
-            <li>
-              <img
-                src="assets/albuquerque.png"
-                alt="Parceiro 03"
-                loading="lazy"
-              />
-              <span class="partner-fallback">03</span>
+            <li class="method-step">
+              <span class="method-num">03.</span>
+              <div>
+                <h2>Concepção</h2>
+                <p class="method-tag">ideias, ideias, ideias e ideias…</p>
+                <p class="method-desc">
+                  Rascunhe, teste grids e compare alternativas. O objetivo aqui é variedade: só depois de explorar caminhos diferentes é possível escolher a direção para avançar.
+                </p>
+              </div>
             </li>
-            <li>
-              <img src="assets/sabiaras.png" alt="Parceiro 04" loading="lazy" />
-              <span class="partner-fallback">04</span>
+            <li class="method-step">
+              <span class="method-num">04.</span>
+              <div>
+                <h2>Desenvolvimento</h2>
+                <p class="method-tag">Vamos fazer!</p>
+                <p class="method-desc">
+                  Agora aplique tipografia, paleta de cores, texturas e imagens, ajustando composição, alinhamento e espaçamento. Nesta fase, a atenção está nos detalhes que dão acabamento e unidade à peça.
+                </p>
+              </div>
+            </li>
+            <li class="method-step">
+              <span class="method-num">05.</span>
+              <div>
+                <h2>Validação / Entrega</h2>
+                <p class="method-tag">Antes de entregar, aprenda com o resultado.</p>
+                <p class="method-desc">
+                  Revisões finais, conferência das provas e/ou da adaptação da peça, e exporte os arquivos nos padrões finais solicitados. Por fim, registre o feedback: cada entrega gera aprendizados que tornam o próximo ciclo mais eficiente.
+                </p>
+              </div>
             </li>
           </ol>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section
-        id="portfolio"
-        class="section wrap"
-        aria-labelledby="titulo-portfolio"
-      >
-        <h2 id="titulo-portfolio">Portfólio</h2>
-
-        <div id="projetos">
-          <h3>Projetos</h3>
-          <p class="empty">
-            Uma seleção de identidades visuais, logotipos, diagramações e peças
-            digitais produzidas para marcas e profissionais. Clique em um
-            projeto para ver as imagens e os detalhes do trabalho.
+    <!-- ====== CONTATO ====== -->
+    <section id="contato" class="section wrap" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <div class="contact-card">
+        <div class="contact-intro">
+          <p class="contact-eyebrow">Novos Projetos · Consultoria</p>
+          <h3>Vamos Construir<br />Sua Próxima Obra</h3>
+          <p class="contact-lead">
+            Disponível para direção criativa, sistemas de identidade visual e experiências digitais sob medida. Retorno em até 24 horas úteis.
           </p>
-        </div>
-
-        <div class="portfolio-mosaic" id="portfolio-grid"></div>
-      </section>
-
-      <section id="metodo" class="section" aria-labelledby="titulo-metodo">
-        <div class="wrap">
-          <h2 id="titulo-metodo">Método</h2>
-
-          <div class="method-layout">
-            <div class="method-intro">
-              <p class="method-eyebrow">Método de Trabalho</p>
-              <h1>Do briefing à entrega: o processo visual em cinco etapas</h1>
-              <p class="method-subtitle">
-                Cada trabalho nasce do equilíbrio entre estratégia clara,
-                hierarquia da informação e execução artesanal em todas as telas.
-              </p>
-              <p class="method-flow">
-                <span class="step-chip">Entender</span
-                ><span class="sep">·</span>
-                <span class="step-chip">Definir</span><span class="sep">·</span>
-                <span class="step-chip">Explorar</span
-                ><span class="sep">·</span>
-                <span class="step-chip">Refinar</span><span class="sep">·</span>
-                <span class="step-chip">Validar</span>
-              </p>
-              <p class="method-note">
-                A última fase alimenta a primeira: o retorno de cada projeto
-                vira briefing do próximo ciclo.
-              </p>
-            </div>
-
-            <ol class="method-steps" aria-label="Cinco etapas do método">
-              <li class="method-step">
-                <span class="method-num">01.</span>
-                <div>
-                  <h2>Briefing</h2>
-                  <p class="method-tag">A velha e boa conversa.</p>
-                  <p class="method-desc">
-                    Qual é o objetivo da peça, quem é o público, em que ela vai
-                    circular (impressão ou tela), quais são os prazos e quais
-                    referências ou ativos da marca já existem. Essa fase evita
-                    retrabalho, porque alinha todo mundo ao mesmo problema antes
-                    de qualquer criação.
-                  </p>
-                </div>
-              </li>
-
-              <li class="method-step">
-                <span class="method-num">02.</span>
-                <div>
-                  <h2>Requisitos</h2>
-                  <p class="method-tag">O que você quer na sua arte.</p>
-                  <p class="method-desc">
-                    Legibilidade, hierarquia da informação, contraste e
-                    acessibilidade; no caso de impressão, sangria, margens e
-                    resolução; no caso de tela, responsividade e formatos de
-                    exportação. Com esses critérios em mãos, é possível avaliar
-                    cada ideia com objetividade, em vez de apenas por gosto
-                    pessoal.
-                  </p>
-                </div>
-              </li>
-
-              <li class="method-step">
-                <span class="method-num">03.</span>
-                <div>
-                  <h2>Concepção</h2>
-                  <p class="method-tag">ideias, ideias, ideias e ideias…</p>
-                  <p class="method-desc">
-                    Rascunhe, teste grids e compare alternativas. O objetivo
-                    aqui é variedade: só depois de explorar caminhos diferentes
-                    é possível escolher a direção para avançar.
-                  </p>
-                </div>
-              </li>
-
-              <li class="method-step">
-                <span class="method-num">04.</span>
-                <div>
-                  <h2>Desenvolvimento</h2>
-                  <p class="method-tag">Vamos fazer!</p>
-                  <p class="method-desc">
-                    Agora aplique tipografia, paleta de cores, texturas e
-                    imagens, ajustando composição, alinhamento e espaçamento.
-                    Nesta fase, a atenção está nos detalhes que dão acabamento e
-                    unidade à peça.
-                  </p>
-                </div>
-              </li>
-
-              <li class="method-step">
-                <span class="method-num">05.</span>
-                <div>
-                  <h2>Validação / Entrega</h2>
-                  <p class="method-tag">
-                    Antes de entregar, aprenda com o resultado.
-                  </p>
-                  <p class="method-desc">
-                    Revisões finais, conferência das provas e/ou da adaptação da
-                    peça, e exporte os arquivos nos padrões finais solicitados.
-                    Por fim, registre o feedback: cada entrega gera aprendizados
-                    que tornam o próximo ciclo mais eficiente.
-                  </p>
-                </div>
-              </li>
-            </ol>
+          <div class="contact-info">
+            <p class="city">João Pessoa · Atendimento Global</p>
+            <a class="mail" href="mailto:sergioricardopb2025@gmail.com">sergioricardopb2025@gmail.com</a>
           </div>
         </div>
-      </section>
-
-      <section
-        id="contato"
-        class="section wrap"
-        aria-labelledby="titulo-contato"
-      >
-        <h2 id="titulo-contato">Contato</h2>
-
-        <div class="contact-card">
-          <div class="contact-intro">
-            <p class="contact-eyebrow">Novos Projetos · Consultoria</p>
-            <h3>Vamos Construir<br />Sua Próxima Obra</h3>
-            <p class="contact-lead">
-              Disponível para direção criativa, sistemas de identidade visual e
-              experiências digitais sob medida. Retorno em até 24 horas úteis.
-            </p>
-            <div class="contact-info">
-              <p class="city">João Pessoa · Atendimento Global</p>
-              <a class="mail" href="mailto:sergioricardopb2025@gmail.com"
-                >sergioricardopb2025@gmail.com</a
-              >
-            </div>
-          </div>
-
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="contact-row">
-              <div class="contact-field">
-                <label for="nome">Seu Nome</label>
-                <input
-                  type="text"
-                  id="nome"
-                  name="nome"
-                  placeholder="Ex: Marina Costa"
-                  required
-                />
-              </div>
-              <div class="contact-field">
-                <label for="email">E-mail Profissional</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="marina@empresa.com"
-                  required
-                />
-              </div>
-            </div>
-
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="contact-row">
             <div class="contact-field">
-              <label>Disciplina Principal</label>
-              <div
-                class="contact-pills"
-                role="radiogroup"
-                aria-label="Disciplina Principal"
-              >
-                <button
-                  type="button"
-                  class="contact-pill active"
-                  data-value="Identidade Visual"
-                >
-                  Identidade Visual
-                </button>
-                <button
-                  type="button"
-                  class="contact-pill"
-                  data-value="Design Espacial & 3D"
-                >
-               <!--   Design Espacial &amp; 3D
-                </button>
-                <button
-                  type="button"
-                  class="contact-pill"
-                  data-value="Interface Digital & Web"
-                >-->
-                  Interface Digital &amp; Web
-                </button>
-                <button
-                  type="button"
-                  class="contact-pill"
-                  data-value="Direção Editorial"
-                >
-                  Direção Editorial
-                </button>
-              </div>
+              <label for="nome">Seu Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Ex: Marina Costa" required />
             </div>
-
             <div class="contact-field">
-              <label for="contexto">Contexto &amp; Prazo</label>
-              <textarea
-                id="contexto"
-                name="contexto"
-                placeholder="Descreva brevemente os objetivos, escopo e prazo desejado…"
-              ></textarea>
-            </div>
-
-            <button type="submit" class="contact-submit">
-              Enviar Solicitação
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M22 2 11 13"></path>
-                <path d="M22 2 15 22l-4-9-9-4 20-7z"></path>
-              </svg>
-            </button>
-
-            <p class="contact-note" id="formNote">
-              Recebemos sua solicitação — retornamos em até 24 horas úteis.
-            </p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <!-- Modal de portfólio -->
-    <div
-      class="portfolio-modal"
-      id="portfolio-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="portfolio-modal-title"
-      aria-hidden="true"
-    >
-      <div class="portfolio-modal-panel">
-        <button class="portfolio-modal-close" type="button" aria-label="Fechar">
-          ×
-        </button>
-        <div class="portfolio-modal-scroll" id="portfolio-modal-scroll"></div>
-        <div class="portfolio-modal-body">
-          <h3 id="portfolio-modal-title">Título</h3>
-          <p id="portfolio-modal-text">Texto</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img
-              src="assets/logo.png"
-              alt="S Ricardo"
-              width="170"
-              height="38"
-            />
-            <p>
-              Design gráfico e diagramação para marcas e profissionais:
-              identidade visual, logotipos, materiais impressos e peças digitais
-              que aliam estética, leitura e resultado.
-            </p>
-
-            <div class="footer-socials">
-              <a href="#" aria-label="Instagram">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="0"></rect>
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
-                </svg>
-              </a>
-              <!-- <a href="#" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.76 5.76 0 0 0-.78-.05 5.68 5.68 0 1 0 5.68 5.68V8.9a7.35 7.35 0 0 0 4.3 1.38V7.19a4.3 4.3 0 0 1-3.24-1.37z"
-                  />
-                </svg>
-              </a>
-              <a href="#" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.13v2.3H7.5V14h2.77v8h3.23z"
-                  />
-                </svg>
-              </a> -->
-              <a href="#" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M6.94 8.5H3.56V21h3.38V8.5zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM21 14.3c0-3.2-1.7-4.7-3.98-4.7-1.83 0-2.65 1-3.11 1.71V8.5h-3.38V21h3.38v-6.6c0-1.75.33-3.44 2.5-3.44 2.13 0 2.16 2 2.16 3.56V21H21v-6.7z"
-                  />
-                </svg>
-              </a>
-              <a href="#" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.75-1.76C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.85.44A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.75 1.76C4.7 18.9 12 18.9 12 18.9s7.3 0 8.85-.44a2.5 2.5 0 0 0 1.75-1.76C23 15.2 23 12 23 12zM9.8 15.1V8.9L15.8 12l-6 3.1z"
-                  />
-                </svg>
-              </a>
+              <label for="email">E-mail Profissional</label>
+              <input type="email" id="email" name="email" placeholder="marina@empresa.com" required />
             </div>
           </div>
-
-          <div class="footer-col">
-            <h4>Navegação</h4>
-            <ul>
-              <li><a href="#portfolio">Portfólio</a></li>
-              <li><a href="#parceiros">Parceiros</a></li>
-              <li><a href="#metodo">Método</a></li>
-              <li><a href="#contato">Contato</a></li>
-              <li><a href="#inicio">Início</a></li>
-            </ul>
+          <div class="contact-field">
+            <label>Disciplina Principal</label>
+            <div class="contact-pills" role="radiogroup" aria-label="Disciplina Principal">
+              <button type="button" class="contact-pill active" data-value="Identidade Visual">Identidade Visual</button>
+              <button type="button" class="contact-pill" data-value="Interface Digital & Web">Interface Digital &amp; Web</button>
+              <button type="button" class="contact-pill" data-value="Direção Editorial">Direção Editorial</button>
+            </div>
           </div>
-        </div>
-
-        <div class="footer-bottom">
-          <span
-            >© 2026 S Ricardo · Design e diagramação. Todos os direitos
-            reservados.</span
-          >
-          <span>João Pessoa · Atendimento Global</span>
-        </div>
+          <div class="contact-field">
+            <label for="contexto">Contexto &amp; Prazo</label>
+            <textarea id="contexto" name="contexto" placeholder="Descreva brevemente os objetivos, escopo e prazo desejado…"></textarea>
+          </div>
+          <button type="submit" class="contact-submit">
+            Enviar Solicitação
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2 11 13"></path>
+              <path d="M22 2 15 22l-4-9-9-4 20-7z"></path>
+            </svg>
+          </button>
+          <p class="contact-note" id="formNote">
+            Recebemos sua solicitação — retornamos em até 24 horas úteis.
+          </p>
+        </form>
       </div>
-    </footer>
-<!-- Pop-up LGPD / Privacidade -->
-<div class="lgpd-banner" id="lgpdBanner" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" aria-hidden="true">
-  <div class="lgpd-panel">
-    <h3 id="lgpdTitle">Privacidade e Cookies</h3>
-    <p>
-      Este portfólio utiliza cookies e tecnologias similares para melhorar sua
-      experiência de navegação e entender como o site é utilizado. Ao clicar em
-      <strong>"Aceitar"</strong>, você concorda com o tratamento de dados conforme
-      a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).
-    </p>
-    <p class="lgpd-details">
-      <strong>Dados coletados:</strong> nome, e-mail e mensagem enviados pelo
-      formulário de contato, utilizados exclusivamente para responder à sua
-      solicitação. Não compartilhamos seus dados com terceiros.
-      <a href="#contato">Saiba mais</a>
-    </p>
-    <div class="lgpd-actions">
-      <button type="button" class="lgpd-accept" id="lgpdAccept">Aceitar</button>
-      <button type="button" class="lgpd-reject" id="lgpdReject">Rejeitar</button>
+    </section>
+  </main>
+
+  <!-- ====== MODAL PORTFÓLIO ====== -->
+  <div class="portfolio-modal" id="portfolio-modal" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title" aria-hidden="true">
+    <div class="portfolio-modal-panel">
+      <button class="portfolio-modal-close" type="button" aria-label="Fechar">×</button>
+      <div class="portfolio-modal-scroll" id="portfolio-modal-scroll"></div>
+      <div class="portfolio-modal-body">
+        <h3 id="portfolio-modal-title">Título</h3>
+        <p id="portfolio-modal-text">Texto</p>
+      </div>
     </div>
   </div>
-</div>
-    <script src="js/script.js"></script>
-  </body>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="S Ricardo" width="170" height="38" />
+          <p>
+            Design gráfico e diagramação para marcas e profissionais: identidade visual, logotipos, materiais impressos e peças digitais que aliam estética, leitura e resultado.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="0"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V21h3.38V8.5zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM21 14.3c0-3.2-1.7-4.7-3.98-4.7-1.83 0-2.65 1-3.11 1.71V8.5h-3.38V21h3.38v-6.6c0-1.75.33-3.44 2.5-3.44 2.13 0 2.16 2 2.16 3.56V21H21v-6.7z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.75-1.76C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.85.44A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.75 1.76C4.7 18.9 12 18.9 12 18.9s7.3 0 8.85-.44a2.5 2.5 0 0 0 1.75-1.76C23 15.2 23 12 23 12zM9.8 15.1V8.9L15.8 12l-6 3.1z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#parceiros">Parceiros</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="#inicio">Início</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 S Ricardo · Design e diagramação. Todos os direitos reservados.</span>
+        <span>João Pessoa · Atendimento Global</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== LGPD ====== -->
+  <div class="lgpd-banner" id="lgpdBanner" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" aria-hidden="true">
+    <div class="lgpd-panel">
+      <h3 id="lgpdTitle">Privacidade e Cookies</h3>
+      <p>
+        Este portfólio utiliza cookies e tecnologias similares para melhorar sua experiência de navegação e entender como o site é utilizado. Ao clicar em <strong>"Aceitar"</strong>, você concorda com o tratamento de dados conforme a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).
+      </p>
+      <p class="lgpd-details">
+        <strong>Dados coletados:</strong> nome, e-mail e mensagem enviados pelo formulário de contato, utilizados exclusivamente para responder à sua solicitação. Não compartilhamos seus dados com terceiros.
+        <a href="#contato">Saiba mais</a>
+      </p>
+      <div class="lgpd-actions">
+        <button type="button" class="lgpd-accept" id="lgpdAccept">Aceitar</button>
+        <button type="button" class="lgpd-reject" id="lgpdReject">Rejeitar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.documentElement.classList.add("js");
+
+    /* ===== MENU MOBILE ===== */
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#menu");
+    const mobile = window.matchMedia("(max-width: 760px)");
+
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Fechar #menu" : "Abrir #menu");
+      });
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Abrir #menu");
+        });
+      });
+    }
+    function setMenu(open) {
+      menu.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Fechar" : "Menu";
+    }
+    toggle.addEventListener("click", () => {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !mobile.matches) return;
+      const section = document.getElementById(link.hash.slice(1));
+      setMenu(false);
+      if (section) {
+        section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    mobile.addEventListener("change", () => setMenu(false));
+
+    /* ===== FALLBACK PARCEIROS ===== */
+    document.querySelectorAll(".partner-grid li img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.closest("li").classList.add("img-error");
+      });
+    });
+
+    /* ===== PORTFÓLIO ===== */
+    (function () {
+      const projects = [
+        {
+          title: "Go to Adventure",
+          text: "Identidade visual completa com manual de marca.",
+          cover: "assets/manual de marca/IDENTIDADE GO TO12.png",
+          mosaicClass: "m-a",
+          hasImage: true,
+          gallery: [
+            "assets/manual de marca/IDENTIDADE GO TO12.png",
+            "assets/manual de marca/IDENTIDADE GO TO3.png",
+            "assets/manual de marca/IDENTIDADE GO TO2.png",
+            "assets/manual de marca/IDENTIDADE GO TO5.png",
+            "assets/manual de marca/IDENTIDADE GO TO6.png",
+            "assets/manual de marca/IDENTIDADE GO TO7.png",
+            "assets/manual de marca/IDENTIDADE GO TO8.png",
+            "assets/manual de marca/IDENTIDADE GO TO9.png",
+            "assets/manual de marca/IDENTIDADE GO TO10.png",
+            "assets/manual de marca/IDENTIDADE GO TO11.png",
+            "assets/manual de marca/IDENTIDADE GO TO15.png",
+            "assets/manual de marca/IDENTIDADE GO TO17.png",
+            "assets/manual de marca/Horizontal_Book_Mockup_6.png",
+            "assets/manual de marca/Horizontal_Book_Mockup_7.png",
+          ],
+          description:
+            "Projeto completo de identidade visual para a marca Go to Adventure: logotipo, paleta de cores, tipografia, elementos gráficos e aplicações em papelaria, materiais digitais e peças de apoio. O desafio era transmitir aventura e autenticidade com uma marca limpa, versátil e fácil de aplicar em diferentes suportes, do digital ao impresso.",
+        },
+        {
+          title: "A moreninha",
+          text: "Diagramação editorial de livro.",
+          cover: "assets/moreninha/Capa de livro A Moreninha.png",
+          mosaicClass: "m-b",
+          hasImage: true,
+          gallery: [
+            "assets/moreninha/8f2e4302a4084222ac4485a86d0ebd67ur06jlmFTiIwcD9v-0.png",
+            "assets/moreninha/8f2e4302a4084222ac4485a86d0ebd67ur06jlmFTiIwcD9v-1.png",
+            "assets/moreninha/8f2e4302a4084222ac4485a86d0ebd67ur06jlmFTiIwcD9v-2.png",
+            "assets/moreninha/8f2e4302a4084222ac4485a86d0ebd67ur06jlmFTiIwcD9v-3.png",
+            "assets/moreninha/8f2e4302a4084222ac4485a86d0ebd67ur06jlmFTiIwcD9v-4.png",
+          ],
+          description:
+            "Diagramação de livro com foco em leitura confortável: grid editorial, hierarquia tipográfica, espaçamento e paginação preparados para impressão. O projeto organiza o texto em uma sequência visual clara, com capa e miolo alinhados ao tom da publicação.",
+        },
+        {
+          title: "Portfólio artístico",
+          text: "Montagem de portfólio e seleção de peças.",
+          cover: "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-0.png",
+          mosaicClass: "m-c",
+          hasImage: true,
+          gallery: [
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-0.png",
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-6.png",
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-7.png",
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-8.png",
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-9.png",
+            "assets/joel/3a0ba6bcde2749fc98fa04454cbe5312FzAgm7COPeAxFfPf-10.png",
+          ],
+          description:
+            "Organização e montagem de um portfólio visual: seleção das imagens, ordem de leitura, tratamento de margens e padrão visual entre as páginas. O objetivo é apresentar o trabalho do artista de forma coesa, valorizando cada peça e facilitando a navegação entre os conjuntos.",
+        },
+        {
+          title: "Jardim da Vânia",
+          text: "Criação de logomarca e aplicações físicas.",
+          cover: "assets/jardin da vania/Logo Jardim da vânia.png",
+          mosaicClass: "m-d",
+          hasImage: true,
+          gallery: [
+            "assets/jardin da vania/Logo Jardim da vânia.png",
+            "assets/jardin da vania/Placa .png",
+            "assets/jardin da vania/Sacola.png",
+            "assets/jardin da vania/Adesivo.png",
+            "assets/jardin da vania/Totem A.png",
+            "assets/jardin da vania/Totem B.png",
+          ],
+          description:
+            "Criação da identidade do Jardim da Vânia: logotipo com tipografia orgânica e elementos botânicos, aplicado em placa de fachada, sacola, adesivos e totens de sinalização. A marca foi pensada para transmitir aconchego e proximidade com a natureza, mantendo consistência em todos os pontos de contato físico.",
+        },
+        {
+          title: "Folhetim do Império",
+          text: "Diagramação de jornal e folheto impresso.",
+          cover: "assets/jornal/jornal (0).png",
+          mosaicClass: "m-e",
+          hasImage: true,
+          gallery: [
+            "assets/jornal/jornal (1).png",
+            "assets/jornal/jornal (001).png",
+            "assets/jornal/jornal (2).png",
+            "assets/jornal/jornal (4).png",
+          ],
+          description:
+            "Diagramação de jornal e material impresso com múltiplas páginas: hierarquia de manchetes, colunas, títulos e chamadas, além de ritmo visual que guia o leitor ao longo da edição. Todas as páginas foram preparadas nos padrões de impressão, com margens, sangria e resolução adequadas.",
+        },
+        {
+          title: "Planejamento didático",
+          text: "Material didático e plano de aula ilustrado.",
+          cover: "assets/didaticos/cover-shadow.png",
+          mosaicClass: "m-f",
+          hasImage: true,
+          gallery: [
+            "assets/didaticos/CAPA OFICIAL.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-3.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-4.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-14.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-64.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-76.png",
+            "assets/didaticos/Plano geral - Sergio Ricardo ok-100.png",
+          ],
+          description:
+            "Diagramação de material didático: capa, aberturas de seção e páginas de apoio organizadas em um grid claro, com títulos, destaques e espaçamentos que facilitam a leitura em sala de aula. O projeto une conteúdo, hierarquia visual e praticidade de impressão.",
+        },
+        {
+          title: "Slides",
+          text: "Apresentações e slides para aulas.",
+          cover: "assets/didaticos/slides/201.png",
+          mosaicClass: "m-g",
+          hasImage: true,
+          gallery: [
+            "assets/didaticos/slides/capa.png",
+            "assets/didaticos/slides/01_page-0001.png",
+            "assets/didaticos/slides/01_page-0002.png",
+            "assets/didaticos/slides/01_page-0004.png",
+            "assets/didaticos/slides/Egito aula 3 - religião do egito antigo.png",
+            "assets/didaticos/slides/02_page-0001.png",
+            "assets/didaticos/slides/02_page-0002.png",
+            "assets/didaticos/slides/02_page-0005.png",
+            "assets/didaticos/slides/02_page-0006.png",
+          ],
+          description:
+            "Diagramação de slides de aula: estruturação do conteúdo em tópicos, hierarquia tipográfica e combinação de texto, imagens e gráficos para facilitar a aprendizagem. As telas seguem um padrão visual consistente, pensado tanto para projeção em sala de aula quanto para consulta individual.",
+        },
+        {
+          title: "Presente personalizado",
+          text: "Embalagens e lembrancinhas personalizadas.",
+          cover: "assets/presente/capa do youtube c.png",
+          mosaicClass: "m-h",
+          hasImage: true,
+          gallery: [
+            "assets/presente/capa do youtube c.png",
+            "assets/presente/CD-Case-Mockup.png ",
+            "assets/presente/DVD_Case_Mockup_2.png",
+            "assets/presente/DVD_Case_Mockup_3.png ",
+            "assets/presente/DVD_Case_Mockup_4.png ",
+            "assets/presente/Free_Cd_Jewel_Case_Mockup_3.png ",
+            "assets/presente/Free_Cd_Jewel_Case_Mockup_5.png ",
+            "assets/presente/OW45R51.png ",
+            "assets/presente/para caneca.png",
+            "assets/presente/poema.png",
+          ],
+          description:
+            "Peças personalizadas para presentes e lembranças: capas de CD e DVD, canecas e materiais com dedicatórias e poemas. Cada arte foi adaptada ao formato físico do produto, considerando área de impressão, cores de acabamento e uma apresentação afetiva e cuidadosa.",
+        },
+        {
+          title: "Design de site",
+          text: "Projeto visual de interface web (UI).",
+          cover: "assets/site_pagina/PSD.png",
+          mosaicClass: "m-1",
+          hasImage: true,
+          gallery: [
+            "assets/site_pagina/01.png",
+            "assets/site_pagina/02.png",
+            "assets/site_pagina/Wireframe-move.png",
+            "assets/site_pagina/Desktop - 1.png",
+            "assets/site_pagina/guia de Estilos a.png",
+            "assets/site_pagina/guia de Estilos b.png",
+            "assets/site_pagina/guia de Estilos c.png",
+            "assets/site_pagina/guia de Estilos.png ",
+          ],
+          description:
+            "Projeto visual de um site: da wireframe de baixa fidelidade ao layout final, passando pelo guia de estilos com paleta, tipografia, botões e componentes reutilizáveis. O resultado é uma interface organizada, responsiva e alinhada à identidade da marca.",
+        },
+        {
+          title: "Site app",
+          text: "Landing page e interface para navegador.",
+          cover: "assets/site_app/Mockup copiar.png",
+          mosaicClass: "m-2",
+          hasImage: true,
+          gallery: [
+            "assets/site_app/Mockup copiar.png",
+            "assets/site_app/Desktop.png",
+            "assets/site_app/nivel.png",
+            "assets/site_app/Desktop 02.png",
+            "assets/site_app/Desktop 01.png",
+          ],
+          description:
+            "Interface web com foco em landing page e apresentação de conteúdo: layout em desktop, hierarquia de informações, blocos de leitura e chamada para ação. O projeto prioriza clareza visual, boa ordem de navegação e adaptação aos diferentes tamanhos de tela.",
+        },
+        {
+          title: "Design de app",
+          text: "Interface de aplicativo mobile.",
+          cover: "assets/app_celular/OQK0MF1.png",
+          mosaicClass: "m-3",
+          hasImage: true,
+          gallery: [
+            "assets/app_celular/Splash.png",
+            "assets/app_celular/Login.png",
+            "assets/app_celular/Home.png",
+            "assets/app_celular/Playlist.png",
+            "assets/app_celular/801.jpg",
+            "assets/app_celular/OQK0MF1.png",
+          ],
+          description:
+            "Concepção das telas de um aplicativo mobile: splash, login, tela inicial e playlist. O projeto define uma linguagem visual própria, com navegação intuitiva, botões claros e padrões consistentes entre as telas, pensados para o uso em smartphone.",
+        },
+        {
+          title: "Diversos",
+          text: "Marcas, peças impressas e artes para redes sociais.",
+          cover: "assets/Diversos/Capa de estojo.png",
+          mosaicClass: "m-4",
+          hasImage: true,
+          gallery: [
+            "assets/Diversos/Capa de estojo.png ",
+            "assets/Diversos/Logo Historicus.png",
+            "assets/Diversos/Logo Estudio 54.png ",
+            "assets/Diversos/placa.png ",
+            "assets/Diversos/placa de santa luiza.png",
+            "assets/Diversos/PLACA DO CAFE.png",
+            "assets/Diversos/Free_Sign_Mockup_1.png ",
+            "assets/Diversos/Sem Título-1.png",
+            "assets/Diversos/menu-mockup001.png ",
+            "assets/Diversos/menu-mockup002.png",
+            "assets/Diversos/Especialização.png",
+            "assets/Diversos/Capa-de-revista.png ",
+            "assets/Diversos/Convite de inalguração.png",
+            "assets/Diversos/Convite formatura.png ",
+            "assets/Diversos/Arte para Liz.png",
+            "assets/Diversos/Arte de Maria Alice.png",
+            "assets/Diversos/Arte Thayna.png",
+            "assets/Diversos/Personalizado.png ",
+            "assets/Diversos/Arte de caneca.png",
+            "assets/Diversos/Restauração.png ",
+            "assets/Diversos/Projeto de site CCA.png ",
+            "assets/Diversos/mapa mental.png ",
+            "assets/Diversos/Post do dia dos pais.png ",
+          ],
+          description:
+            "Uma amostra da variedade de serviços do dia a dia: logotipos, placas e sinalização, cardápios, convites de formatura e inauguração, capas de revista, canecas e presentes personalizados, artes para redes sociais, restauração de imagens e mapas mentais. O conjunto mostra versatilidade em materiais impressos, digitais e personalizados.",
+        },
+      ];
+
+      const grid = document.getElementById("portfolio-grid");
+      const modal = document.getElementById("portfolio-modal");
+      const modalScroll = document.getElementById("portfolio-modal-scroll");
+      const modalTitle = document.getElementById("portfolio-modal-title");
+      const modalText = document.getElementById("portfolio-modal-text");
+      const modalClose = modal.querySelector(".portfolio-modal-close");
+      let lastFocused = null;
+
+      projects.forEach((project) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `mosaic-item ${project.mosaicClass} ${project.hasImage ? "has-image" : "no-image"}`;
+        card.innerHTML = `
+          ${project.hasImage ? `<img src="${project.cover}" alt="${project.title}" loading="lazy" />` : ""}
+          <span class="mosaic-content">
+            <span class="mosaic-title">${project.title}</span>
+            <span class="mosaic-text">${project.text}</span>
+            <span class="mosaic-cta">Ver projeto →</span>
+          </span>
+        `;
+        card.addEventListener("click", () => openPortfolioModal(project, card));
+        grid.appendChild(card);
+      });
+
+      function openPortfolioModal(project, trigger) {
+        lastFocused = trigger;
+        modalTitle.textContent = project.title;
+        modalText.textContent = project.description;
+        modalScroll.innerHTML = "";
+        project.gallery.forEach((src, index) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `${project.title} — imagem ${index + 1}`;
+          img.loading = "lazy";
+          modalScroll.appendChild(img);
+        });
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        modalClose.focus();
+      }
+
+      function closePortfolioModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (lastFocused) lastFocused.focus();
+      }
+
+      modalClose.addEventListener("click", closePortfolioModal);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closePortfolioModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
+          closePortfolioModal();
+        }
+      });
+    })();
+
+    /* ===== LGPD ===== */
+    (function () {
+      const banner = document.getElementById("lgpdBanner");
+      if (!banner) return;
+      const accept = document.getElementById("lgpdAccept");
+      const reject = document.getElementById("lgpdReject");
+      const KEY = "lgpdConsent";
+      if (localStorage.getItem(KEY)) return;
+      setTimeout(() => {
+        banner.classList.add("open");
+        banner.setAttribute("aria-hidden", "false");
+      }, 800);
+      function close(choice) {
+        localStorage.setItem(KEY, choice);
+        banner.classList.remove("open");
+        banner.setAttribute("aria-hidden", "true");
+      }
+      accept.addEventListener("click", () => close("accepted"));
+      reject.addEventListener("click", () => close("rejected"));
+    })();
+
+    /* ===== FORMULÁRIO ===== */
+    (function () {
+      const form = document.getElementById("contactForm");
+      if (!form) return;
+      const pills = form.querySelectorAll(".contact-pill");
+      const note = document.getElementById("formNote");
+      const submitBtn = form.querySelector(".contact-submit");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+        });
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nome = form.nome.value.trim();
+        const email = form.email.value.trim();
+        const contexto = form.contexto.value.trim();
+        const disciplina =
+          form.querySelector(".contact-pill.active")?.dataset.value || "Não informada";
+
+        if (!nome || !email) {
+          note.textContent = "Preencha seu nome e e-mail para enviar a solicitação.";
+          note.style.color = "#e8b08a";
+          note.classList.add("show");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando…";
+
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/sergioricardopb2025@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: `Nova solicitação de projeto — ${nome}`,
+              _replyto: email,
+              Nome: nome,
+              "E-mail": email,
+              "Disciplina Principal": disciplina,
+              "Contexto e Prazo": contexto || "Não informado",
+              Origem: "Formulário do site S Ricardo",
+            }),
+          });
+
+          if (!response.ok) throw new Error("Falha no envio");
+
+          note.textContent = "Recebemos sua solicitação — retornamos em até 24 horas úteis.";
+          note.style.color = "#9fd8a8";
+          note.classList.add("show");
+          submitBtn.textContent = "Solicitação enviada ✓";
+          form.reset();
+          pills.forEach((p) => p.classList.remove("active"));
+          pills[0]?.classList.add("active");
+        } catch (err) {
+          note.textContent =
+            "Não foi possível enviar agora. Tente novamente ou escreva para sergioricardopb2025@gmail.com";
+          note.style.color = "#e8b08a";
+          note.classList.add("show");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Enviar Solicitação";
+        }
+      });
+    })();
+  </script>
+</body>
 </html>
