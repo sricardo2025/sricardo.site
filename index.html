@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfólio de S Ricardo: design e diagramação. Identidade visual, logotipos e peças gráficas que aliam estética e estratégia."
+    />
+    <title>S Ricardo | Design e diagramação</title>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family/Albert+Sans:wght@200;300;400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="S Ricardo, início">
+        <img src="assets/logo.png" alt="S Ricardo" width="200" height="44" />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="menu"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+
+      <nav id="menu" class="nav" aria-label="Navegação principal">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#metodo">Método</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      
+    </header>-->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+         <a class="brand" href="#inicio" aria-label="S Ricardo, início">
+        <img src="assets/logo.png" alt="S Ricardo" width="200" height="44" />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="menu"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+
+      <nav id="menu" class="nav" aria-label="Navegação principal">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#metodo">Método</a>
+        <a href="#contato">Contato</a>
+      </nav>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero wrap" aria-labelledby="titulo">
+        <div class="hero-art">
+          <img
+            src="assets/hero.png"
+            width="562"
+            height="718"
+            alt="Colagem colorida com a frase Imagine seus sonhos"
+          />
+        </div>
+
+        <div class="hero-copy">
+          <h1 id="titulo">S Ricardo</h1>
+          <p class="subtitle">Design e diagramação</p>
+          <p class="intro">
+            Marcas e profissionais comunicam-se melhor por meio de identidade
+            visual, logotipos e peças gráficas. Alinhar estética e estratégia:
+            cada escolha de cor, forma e fonte serve ao objetivo do cliente.
+          </p>
+          <p class="statement">
+            A criatividade deixa de ser ideias
+            <strong>e vira resultado.</strong>
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#contato">Contatar agora</a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="parceiros"
+        class="partners"
+        aria-labelledby="titulo-parceiros"
+      >
+        <div class="wrap partners-layout">
+          <div class="partners-copy">
+            <h2 id="titulo-parceiros">Quem confia no meu trabalho</h2>
+            <p class="ppaecerios">
+              Marcas e profissionais que já colaboraram comigo em projetos de
+              identidade visual, diagramação e comunicação visual.
+            </p>
+          </div>
+
+          <ol class="partner-grid" aria-label="Espaços para parceiros">
+            <li>
+              <span class="partner-fallback">01</span>
+              <img src="assets/jardimv.png" alt="Parceiro 01" loading="lazy" />
+            </li>
+            <li>
+              <img src="assets/carua.png" alt="Parceiro 02" loading="lazy" />
+              <span class="partner-fallback">02</span>
+            </li>
+            <li>
+              <img
+                src="assets/albuquerque.png"
+                alt="Parceiro 03"
+                loading="lazy"
+              />
+              <span class="partner-fallback">03</span>
+            </li>
+            <li>
+              <img src="assets/sabiaras.png" alt="Parceiro 04" loading="lazy" />
+              <span class="partner-fallback">04</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="portfolio"
+        class="section wrap"
+        aria-labelledby="titulo-portfolio"
+      >
+        <h2 id="titulo-portfolio">Portfólio</h2>
+
+        <div id="projetos">
+          <h3>Projetos</h3>
+          <p class="empty">
+            Uma seleção de identidades visuais, logotipos, diagramações e peças
+            digitais produzidas para marcas e profissionais. Clique em um
+            projeto para ver as imagens e os detalhes do trabalho.
+          </p>
+        </div>
+
+        <div class="portfolio-mosaic" id="portfolio-grid"></div>
+      </section>
+
+      <section id="metodo" class="section" aria-labelledby="titulo-metodo">
+        <div class="wrap">
+          <h2 id="titulo-metodo">Método</h2>
+
+          <div class="method-layout">
+            <div class="method-intro">
+              <p class="method-eyebrow">Método de Trabalho</p>
+              <h1>Do briefing à entrega: o processo visual em cinco etapas</h1>
+              <p class="method-subtitle">
+                Cada trabalho nasce do equilíbrio entre estratégia clara,
+                hierarquia da informação e execução artesanal em todas as telas.
+              </p>
+              <p class="method-flow">
+                <span class="step-chip">Entender</span
+                ><span class="sep">·</span>
+                <span class="step-chip">Definir</span><span class="sep">·</span>
+                <span class="step-chip">Explorar</span
+                ><span class="sep">·</span>
+                <span class="step-chip">Refinar</span><span class="sep">·</span>
+                <span class="step-chip">Validar</span>
+              </p>
+              <p class="method-note">
+                A última fase alimenta a primeira: o retorno de cada projeto
+                vira briefing do próximo ciclo.
+              </p>
+            </div>
+
+            <ol class="method-steps" aria-label="Cinco etapas do método">
+              <li class="method-step">
+                <span class="method-num">01.</span>
+                <div>
+                  <h2>Briefing</h2>
+                  <p class="method-tag">A velha e boa conversa.</p>
+                  <p class="method-desc">
+                    Qual é o objetivo da peça, quem é o público, em que ela vai
+                    circular (impressão ou tela), quais são os prazos e quais
+                    referências ou ativos da marca já existem. Essa fase evita
+                    retrabalho, porque alinha todo mundo ao mesmo problema antes
+                    de qualquer criação.
+                  </p>
+                </div>
+              </li>
+
+              <li class="method-step">
+                <span class="method-num">02.</span>
+                <div>
+                  <h2>Requisitos</h2>
+                  <p class="method-tag">O que você quer na sua arte.</p>
+                  <p class="method-desc">
+                    Legibilidade, hierarquia da informação, contraste e
+                    acessibilidade; no caso de impressão, sangria, margens e
+                    resolução; no caso de tela, responsividade e formatos de
+                    exportação. Com esses critérios em mãos, é possível avaliar
+                    cada ideia com objetividade, em vez de apenas por gosto
+                    pessoal.
+                  </p>
+                </div>
+              </li>
+
+              <li class="method-step">
+                <span class="method-num">03.</span>
+                <div>
+                  <h2>Concepção</h2>
+                  <p class="method-tag">ideias, ideias, ideias e ideias…</p>
+                  <p class="method-desc">
+                    Rascunhe, teste grids e compare alternativas. O objetivo
+                    aqui é variedade: só depois de explorar caminhos diferentes
+                    é possível escolher a direção para avançar.
+                  </p>
+                </div>
+              </li>
+
+              <li class="method-step">
+                <span class="method-num">04.</span>
+                <div>
+                  <h2>Desenvolvimento</h2>
+                  <p class="method-tag">Vamos fazer!</p>
+                  <p class="method-desc">
+                    Agora aplique tipografia, paleta de cores, texturas e
+                    imagens, ajustando composição, alinhamento e espaçamento.
+                    Nesta fase, a atenção está nos detalhes que dão acabamento e
+                    unidade à peça.
+                  </p>
+                </div>
+              </li>
+
+              <li class="method-step">
+                <span class="method-num">05.</span>
+                <div>
+                  <h2>Validação / Entrega</h2>
+                  <p class="method-tag">
+                    Antes de entregar, aprenda com o resultado.
+                  </p>
+                  <p class="method-desc">
+                    Revisões finais, conferência das provas e/ou da adaptação da
+                    peça, e exporte os arquivos nos padrões finais solicitados.
+                    Por fim, registre o feedback: cada entrega gera aprendizados
+                    que tornam o próximo ciclo mais eficiente.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contato"
+        class="section wrap"
+        aria-labelledby="titulo-contato"
+      >
+        <h2 id="titulo-contato">Contato</h2>
+
+        <div class="contact-card">
+          <div class="contact-intro">
+            <p class="contact-eyebrow">Novos Projetos · Consultoria</p>
+            <h3>Vamos Construir<br />Sua Próxima Obra</h3>
+            <p class="contact-lead">
+              Disponível para direção criativa, sistemas de identidade visual e
+              experiências digitais sob medida. Retorno em até 24 horas úteis.
+            </p>
+            <div class="contact-info">
+              <p class="city">João Pessoa · Atendimento Global</p>
+              <a class="mail" href="mailto:sergioricardopb2025@gmail.com"
+                >sergioricardopb2025@gmail.com</a
+              >
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="contact-row">
+              <div class="contact-field">
+                <label for="nome">Seu Nome</label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="Ex: Marina Costa"
+                  required
+                />
+              </div>
+              <div class="contact-field">
+                <label for="email">E-mail Profissional</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="marina@empresa.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label>Disciplina Principal</label>
+              <div
+                class="contact-pills"
+                role="radiogroup"
+                aria-label="Disciplina Principal"
+              >
+                <button
+                  type="button"
+                  class="contact-pill active"
+                  data-value="Identidade Visual"
+                >
+                  Identidade Visual
+                </button>
+                <button
+                  type="button"
+                  class="contact-pill"
+                  data-value="Design Espacial & 3D"
+                >
+               <!--   Design Espacial &amp; 3D
+                </button>
+                <button
+                  type="button"
+                  class="contact-pill"
+                  data-value="Interface Digital & Web"
+                >-->
+                  Interface Digital &amp; Web
+                </button>
+                <button
+                  type="button"
+                  class="contact-pill"
+                  data-value="Direção Editorial"
+                >
+                  Direção Editorial
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contexto">Contexto &amp; Prazo</label>
+              <textarea
+                id="contexto"
+                name="contexto"
+                placeholder="Descreva brevemente os objetivos, escopo e prazo desejado…"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit">
+              Enviar Solicitação
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 2 11 13"></path>
+                <path d="M22 2 15 22l-4-9-9-4 20-7z"></path>
+              </svg>
+            </button>
+
+            <p class="contact-note" id="formNote">
+              Recebemos sua solicitação — retornamos em até 24 horas úteis.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de portfólio -->
+    <div
+      class="portfolio-modal"
+      id="portfolio-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="portfolio-modal-title"
+      aria-hidden="true"
+    >
+      <div class="portfolio-modal-panel">
+        <button class="portfolio-modal-close" type="button" aria-label="Fechar">
+          ×
+        </button>
+        <div class="portfolio-modal-scroll" id="portfolio-modal-scroll"></div>
+        <div class="portfolio-modal-body">
+          <h3 id="portfolio-modal-title">Título</h3>
+          <p id="portfolio-modal-text">Texto</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img
+              src="assets/logo.png"
+              alt="S Ricardo"
+              width="170"
+              height="38"
+            />
+            <p>
+              Design gráfico e diagramação para marcas e profissionais:
+              identidade visual, logotipos, materiais impressos e peças digitais
+              que aliam estética, leitura e resultado.
+            </p>
+
+            <div class="footer-socials">
+              <a href="#" aria-label="Instagram">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="0"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+                </svg>
+              </a>
+              <!-- <a href="#" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.76 5.76 0 0 0-.78-.05 5.68 5.68 0 1 0 5.68 5.68V8.9a7.35 7.35 0 0 0 4.3 1.38V7.19a4.3 4.3 0 0 1-3.24-1.37z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.13v2.3H7.5V14h2.77v8h3.23z"
+                  />
+                </svg>
+              </a> -->
+              <a href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M6.94 8.5H3.56V21h3.38V8.5zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM21 14.3c0-3.2-1.7-4.7-3.98-4.7-1.83 0-2.65 1-3.11 1.71V8.5h-3.38V21h3.38v-6.6c0-1.75.33-3.44 2.5-3.44 2.13 0 2.16 2 2.16 3.56V21H21v-6.7z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.75-1.76C19.3 5.1 12 5.1 12 5.1s-7.3 0-8.85.44A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.75 1.76C4.7 18.9 12 18.9 12 18.9s7.3 0 8.85-.44a2.5 2.5 0 0 0 1.75-1.76C23 15.2 23 12 23 12zM9.8 15.1V8.9L15.8 12l-6 3.1z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navegação</h4>
+            <ul>
+              <li><a href="#portfolio">Portfólio</a></li>
+              <li><a href="#parceiros">Parceiros</a></li>
+              <li><a href="#metodo">Método</a></li>
+              <li><a href="#contato">Contato</a></li>
+              <li><a href="#inicio">Início</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span
+            >© 2026 S Ricardo · Design e diagramação. Todos os direitos
+            reservados.</span
+          >
+          <span>João Pessoa · Atendimento Global</span>
+        </div>
+      </div>
+    </footer>
+<!-- Pop-up LGPD / Privacidade -->
+<div class="lgpd-banner" id="lgpdBanner" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" aria-hidden="true">
+  <div class="lgpd-panel">
+    <h3 id="lgpdTitle">Privacidade e Cookies</h3>
+    <p>
+      Este portfólio utiliza cookies e tecnologias similares para melhorar sua
+      experiência de navegação e entender como o site é utilizado. Ao clicar em
+      <strong>"Aceitar"</strong>, você concorda com o tratamento de dados conforme
+      a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).
+    </p>
+    <p class="lgpd-details">
+      <strong>Dados coletados:</strong> nome, e-mail e mensagem enviados pelo
+      formulário de contato, utilizados exclusivamente para responder à sua
+      solicitação. Não compartilhamos seus dados com terceiros.
+      <a href="#contato">Saiba mais</a>
+    </p>
+    <div class="lgpd-actions">
+      <button type="button" class="lgpd-accept" id="lgpdAccept">Aceitar</button>
+      <button type="button" class="lgpd-reject" id="lgpdReject">Rejeitar</button>
+    </div>
+  </div>
+</div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
